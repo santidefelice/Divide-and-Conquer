@@ -33,6 +33,9 @@ class PhoneEntry:
     def __lt__(self, other):
         return self.name < other.name
     
+    def __le__(self, other):
+        return self.name <= other.name
+    
     def __eq__(self, other):
         return self.name == other.name
 
@@ -131,10 +134,15 @@ def merge(left: List[PhoneEntry], right: List[PhoneEntry], key_func: Callable = 
     i = j = 0
     
     while i < len(left) and j < len(right):
-        left_val = key_func(left[i]) if key_func else left[i]
-        right_val = key_func(right[j]) if key_func else right[j]
+        if key_func:
+            left_val = key_func(left[i])
+            right_val = key_func(right[j])
+            comparison = left_val <= right_val
+        else:
+            # Direct comparison using PhoneEntry's comparison methods
+            comparison = left[i] <= right[j]
         
-        if left_val <= right_val:
+        if comparison:
             result.append(left[i])
             i += 1
         else:
